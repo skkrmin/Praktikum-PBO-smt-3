@@ -7,7 +7,7 @@ class pulsa extends dataProduk {
     }
 
     public void tampilPulsa() {
-        System.out.println(" ===== PULSA ===== " );
+        System.out.println("\n===== PULSA ===== " );
             System.out.println(" 1. Pulsa 10000 - Rp. 12.000 ");
             System.out.println(" 2. Pulsa 25000 - Rp. 27.000 ");
             System.out.println(" 3. Pulsa 50000 - Rp. 52.000 ");
@@ -41,5 +41,12 @@ class pulsa extends dataProduk {
                 setNamaProduk(null);
                 System.out.println("Pilihan pulsa tidak tersedia");
         }
+    }
+
+    @Override
+    public void tampilkanInformasi() {
+        System.out.println("\n===== INFORMASI PRODUK =====");
+        System.out.println("Nama Produk: " + getNamaProduk());
+        System.out.println("Harga: Rp. " + getHarga());
     }
 }

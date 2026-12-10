@@ -18,7 +18,7 @@ public class PenjualanPulsaData {
     System.out.println(" Produk: ");
     System.out.println(" 1. Pulsa ");
     System.out.println(" 2. Paket Data ");
-    System.out.print(" Pilih Produk: ");
+    System.out.print("Pilih Produk: ");
     int JenisProduk = input.nextInt();
 
     //variabel parent class
@@ -71,7 +71,9 @@ public class PenjualanPulsaData {
                     return;
     }
 
-    System.out.print(" Masukkan jumlah: "); 
+    produk.tampilkanInformasi();
+
+    System.out.print("\nMasukkan jumlah: "); 
         int jumlah = input.nextInt();
         if (jumlah <= 0) { 
             System.out.println(" Jumlah harus lebih dari 0.");

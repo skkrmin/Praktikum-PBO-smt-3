@@ -6,7 +6,7 @@ class PaketData extends dataProduk {
     }
 
     public void TampilPaketData() {
-        System.out.println(" ===== PAKET DATA ===== ");
+        System.out.println("\n===== PAKET DATA ===== ");
             System.out.println(" 1. Paket Data 3GB - Rp. 12.000 (Masa Aktif: 5 hari) ");
             System.out.println(" 2. Paket Data 7GB - Rp. 20.000 (Masa Aktif: 10 hari) ");
             System.out.println(" 3. Paket Data 20GB - Rp. 52.000 (Masa Aktif: 30 hari) ");
@@ -45,5 +45,12 @@ class PaketData extends dataProduk {
                 System.out.println("Pilihan paket data tidak tersedia");
         }
     }
-    
+
+    @Override
+    public void tampilkanInformasi() {
+    System.out.println("\n===== INFORMASI PRODUK =====");
+        System.out.println("Nama Produk: " + getNamaProduk());
+        System.out.println("Harga: Rp. " + getHarga());
+        System.out.println("Masa Aktif: " + getMasaAktif());
+    }
 }

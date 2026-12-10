@@ -37,4 +37,7 @@ public class dataProduk { //Atribut dengan access modifier private
         this.masaAktif = masaAktif;
     }
 
+    public void tampilkanInformasi() {
+        System.out.println("Informasi Produk");
+    }
 }

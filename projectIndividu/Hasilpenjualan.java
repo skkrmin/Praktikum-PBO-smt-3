@@ -6,16 +6,16 @@ public class Hasilpenjualan {
     }
 
     static void TampilHasilPenjualan(String NomorHP, String Produk, int harga, int jumlah, String MasaAktif, int Total) {
-        System.out.println(" ===== TRANSAKSI ===== ");
-        System.out.println(" Nomor HP: " + NomorHP);
-        System.out.println(" Produk: " + Produk);
-        System.out.println(" Harga: " + harga);
-        System.out.println(" Jumlah: " + jumlah);
+        System.out.println("\n===== TRANSAKSI ===== ");
+        System.out.println("Nomor HP: " + NomorHP);
+        System.out.println("Produk: " + Produk);
+        System.out.println("Harga: " + harga);
+        System.out.println("Jumlah: " + jumlah);
     
     if (!MasaAktif.equals("-")) { //memeriksa apakah masa aktif produk bukan tanda -.
-        System.out.println(" Masa aktif = " + MasaAktif);
+        System.out.println("Masa aktif = " + MasaAktif);
     }
 
-        System.out.println(" Total: Rp." + Total);
+        System.out.println("Total: Rp." + Total);
     } 
 }
