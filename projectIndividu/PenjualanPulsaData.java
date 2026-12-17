@@ -1,11 +1,13 @@
 package projectIndividu;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class PenjualanPulsaData {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
+try {
     System.out.print(" Masukkan nomor HP: ");
     String NomorHP = input.nextLine();
 
@@ -15,77 +17,123 @@ public class PenjualanPulsaData {
     NomorHP = input.nextLine();
     }
 
-    System.out.println(" Produk: ");
-    System.out.println(" 1. Pulsa ");
-    System.out.println(" 2. Paket Data ");
-    System.out.print("Pilih Produk: ");
-    int JenisProduk = input.nextInt();
+    // Membuat objek subclass
+    pulsa Pulsa = new pulsa();
+    PaketData paket = new PaketData();
 
-    //variabel parent class
-    dataProduk produk = null;
+    // Membuat objek parent class
+    dataProduk produk;
 
     String masaAktif = "-"; // nilai awal masa aktif
 
-    switch (JenisProduk) {
-            case 1:
-                pulsa Pulsa = new pulsa();
+    int JenisProduk = 0;
 
-                Pulsa.tampilPulsa();
+    while (true) {
+        try {
+            System.out.println(" Produk: ");
+            System.out.println(" 1. Pulsa ");
+            System.out.println(" 2. Paket Data ");
+            System.out.print("Pilih Produk: ");
+            JenisProduk = input.nextInt();
 
+            if (JenisProduk == 1 || JenisProduk == 2) {
+            break;
+            } else {
+            System.out.println(" Pilihan tidak tersedia!");
+            }
+
+        } catch (InputMismatchException e) {
+        System.out.println("Input harus berupa angka!");
+        input.nextLine();
+    }
+}
+    if (JenisProduk == 1) {
+        Pulsa.tampilPulsa();
+
+        int PilihanPulsa = 0;
+
+        while (true) {
+            try {
                 System.out.print(" Pilih pulsa: ");
-                int PilihanPulsa = input.nextInt();
+                PilihanPulsa = input.nextInt();
 
                 Pulsa.PilihPulsa(PilihanPulsa);
 
-                if (Pulsa.getNamaProduk() == null) {
-                input.close();
-                return;
+                if (PilihanPulsa >= 1 && PilihanPulsa <= 4) {
+                    break;
+                } else {
+                    System.out.println(" Pilihan pulsa tidak tersedia!");
                 }
 
-                produk = Pulsa;
-                break;
-            
-            case 2:
-                PaketData paket = new PaketData();
+            } catch (InputMismatchException e) {
+                        System.out.println("Input harus berupa angka!");
+                        input.nextLine();
+                    }
+            }
 
-                paket.TampilPaketData();
+            Pulsa.PilihPulsa(PilihanPulsa);
+            produk = Pulsa;
 
+    } else {
+        paket.TampilPaketData();
+
+        int PilihanPaket = 0;
+
+        while (true) {
+            try {
                 System.out.print(" Pilih Paket: ");
-                int PilihanPaket = input.nextInt();
+                PilihanPaket = input.nextInt();
 
-                paket.PilihPaketData(PilihanPaket);
-
-                if (paket.getNamaProduk() == null) {
-                input.close();
-                return;
+                if (PilihanPaket >= 1 && PilihanPaket <= 4) {
+                    break;
+                } else {
+                    System.out.println(" Pilihan paket tidak tersedia!");
                 }
 
-                produk = paket;
-                masaAktif = paket.getMasaAktif();
+            } catch (InputMismatchException e) {
+                System.out.println("Input harus berupa angka!");
+                input.nextLine();
+            }
+        }
 
-                break;
-
-                default:
-                    System.out.println(" Pilihan tidak valid ");
-                    input.close();
-                    return;
+        paket.PilihPaketData(PilihanPaket);
+        produk = paket;
+        masaAktif = paket.getMasaAktif();
     }
 
     produk.tampilkanInformasi();
 
-    System.out.print("\nMasukkan jumlah: "); 
-        int jumlah = input.nextInt();
-        if (jumlah <= 0) { 
-            System.out.println(" Jumlah harus lebih dari 0.");
+    int jumlah = 0;
 
-        } else { 
-            int Total = Hasilpenjualan.HitungTotal(produk.getHarga(), jumlah);
-            Hasilpenjualan.TampilHasilPenjualan(NomorHP, produk.getNamaProduk(), produk.getHarga(), jumlah, masaAktif, Total 
-            );
+    while (true) {
+        try {
+            System.out.print("\nMasukkan jumlah: "); 
+            jumlah = input.nextInt();
+
+            if (jumlah > 0) {
+                break;
+            } else {
+                System.out.println("Jumlah harus lebih dari 0.");
+            } 
+
+        } catch (InputMismatchException e) {
+            System.out.println("Input harus berupa angka!");
+            input.nextLine();
         }
-        input.close();
-        
+    }
+    
+    int Total = Hasilpenjualan.HitungTotal(produk.getHarga(), jumlah);
+    Hasilpenjualan.TampilHasilPenjualan(NomorHP, produk.getNamaProduk(), produk.getHarga(), jumlah, masaAktif, Total 
+    );
+
+} finally {
+            input.close();
+            System.out.println("===== Program selesai =====");
         }
+    }
 }
+
+
+
 
 
