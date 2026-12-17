@@ -1,5 +1,6 @@
 ## Pertemuan2 — Input Pengguna
-Materi 
+**Materi** 
+
 **Class Scanner: membaca input dari keyboard. Perlu import java.util.Scanner;** 
 Membuat objek Scanner: Scanner input = new Scanner(System.in);
 Method pembaca input: nextInt() untuk bilangan bulat, nextDouble() untuk desimal, next()/nextLine() untuk teks.
