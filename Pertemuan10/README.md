@@ -18,7 +18,7 @@ Program: studi kasus cara berkembang biak hewan.
 | Hewan | Superclass |	Atribut nama, Jenis, Makanan, method berkembangBiak() dan tampilkanInfo() |
 | HewanOvipar | Subclass | Hewan yang bertelur, menambah atribut jumlahTelur |
 | HewanVivipar | Subclass | Hewan yang melahirkan, menambah atribut lamaKehamilan |
-| HewanOvovivipar | Subclass	Hewan yang melahirkan dan bertelur, menambah atribut jumlahAnak |
+| HewanOvovivipar | Subclass | Hewan yang melahirkan dan bertelur, menambah atribut jumlahAnak |
 | HewanMain | Program utama | Menerima input pengguna lalu menampilkan informasi tiga jenis hewan |
 
 **Polimorfisme terjadi karena ketiga subclass melakukan override pada berkembangBiak() dan tampilkanInfo(), lalu objeknya ditampung dalam variabel bertipe Hewan.**
