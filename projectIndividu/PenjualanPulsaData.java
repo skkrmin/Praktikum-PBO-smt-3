@@ -7,6 +7,9 @@ public class PenjualanPulsaData {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
+    //Membuat objek riwayat transaksi
+    RiwayatTransaksi riwayat = new RiwayatTransaksi();
+
 try {
     System.out.print(" Masukkan nomor HP: ");
     String NomorHP = input.nextLine();
@@ -126,11 +129,22 @@ try {
     Hasilpenjualan.TampilHasilPenjualan(NomorHP, produk.getNamaProduk(), produk.getHarga(), jumlah, masaAktif, Total 
     );
 
+    //Menyimpan transaksi ke riwayat transaksi
+    String transaksi = "Nomor HP: " + NomorHP
+        + " | Produk: " + produk.getNamaProduk()
+        + " | Harga: Rp" + produk.getHarga()
+        + " | Jumlah: " + jumlah
+        + " | Total: Rp" + Total;
+
+    riwayat.tambahTransaksi(transaksi);
+    riwayat.tampilkanRiwayat();
+
 } finally {
             input.close();
             System.out.println("===== Program selesai =====");
         }
     }
+    
 }
 
 
